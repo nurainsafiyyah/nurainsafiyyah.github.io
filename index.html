@@ -3,174 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nur Ain Safiyyah — Data Engineering Portfolio</title>
-  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
+  <title>Nur Ain Safiyyah — Data Engineering E-Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <div class="layout-wrapper">
-    <!-- Sticky Left Sidebar (Clean Profile & Quick Nav) -->
-    <aside class="sidebar">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>SCST1133 • UTM '26</span>
+  <!-- Subtle Floating Background Sparkles -->
+  <div class="bg-sparkle s1">✦</div>
+  <div class="bg-sparkle s2">✿</div>
+  <div class="bg-sparkle s3">✦</div>
+
+  <!-- Top Floating Navigation Bar -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav">
+      <a href="#top" class="brand-mark">Ain Safiyyah <span>✦</span></a>
+      <div class="nav-items">
+        <a href="#about">About</a>
+        <a href="#work">Selected Work</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#contact" class="nav-cta">Connect</a>
       </div>
+    </nav>
+  </header>
 
-      <img 
-        src="image/profile.jpeg" 
-        alt="Nur Ain Safiyyah Profile Photo" 
-        class="profile-photo">
-
-      <h1>Nur Ain Safiyyah</h1>
-      <p class="subtitle">Data Engineering Undergraduate • UTM</p>
-      
-      <p class="bio">
-        Hello! I am pursuing a Bachelor of Computer Science (Data Engineering) with Honours at Universiti Teknologi Malaysia. Passionate about turning raw data into actionable insights through ETL pipelines and database management.
-      </p>
-
-      <nav class="nav-links">
-        <a href="#work"><span>Selected Work</span><span>01 ↘</span></a>
-        <a href="#reflection"><span>Course Reflection</span><span>02 ↘</span></a>
-        <a href="#contact"><span>Connect</span><span>03 ↘</span></a>
-      </nav>
-    </aside>
-
-    <!-- Right Content Bento Grid -->
-    <main class="main-content">
-      <!-- Section 1: Selected Work -->
-      <section id="work">
-        <div class="section-header">
-          <h2>Selected Work</h2>
-          <span>// SCST1133_ARTIFACTS</span>
+  <main class="container">
+    <!-- SECTION 1: ORGANIZED BENTO HERO -->
+    <section id="about" class="hero-bento">
+      <!-- Main Profile Tile -->
+      <div class="bento-box profile-main">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>SCST1133 Data Engineering Ecosystem</span>
         </div>
 
-        <div class="bento-grid">
-          <!-- Featured Card 1: Industry Talk Group Report -->
-          <article class="card featured">
-            <div>
-              <div class="card-top">
-                <span class="project-type">01 • Industry Talk Report</span>
-                <a href="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" target="_blank" rel="noopener noreferrer" class="repo-link">
-                  Open Full PDF ↗
-                </a>
-              </div>
-              <h3>Critical Thinking & HOTS in Industry</h3>
-              <p>Collaborative group report analyzing insights from our SCST1133 Industry Talk session on creativr thinking, problem-solving, and Higher-Order Thinking Skills (HOTS) in modern tech workplaces.</p>
+        <div class="profile-row">
+          <div class="avatar-box">
+            <img src="image/profile.jpeg" alt="Nur Ain Safiyyah Profile Photo" class="profile-photo">
+            <span class="sticker-badge">UTM '26 🎓</span>
+          </div>
 
-              <!-- Mini Pipeline Strip -->
-              <div class="pipeline-flow">
-                <span class="pipe-node">Industry Talk</span>
-                <span class="pipe-arrow">→</span>
-                <span class="pipe-node">Critical Analysis</span>
-                <span class="pipe-arrow">→</span>
-                <span class="pipe-node">S04-G5 Group Report</span>
-              </div>
-
-              <div class="embed-container">
-                <iframe 
-                  src="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" 
-                  title="Industry Talk Group Report PDF">
-                </iframe>
-              </div>
-            </div>
-          </article>
-
-          <!-- Featured Card 2: Waze Case Study YouTube Video -->
-          <article class="card featured">
-            <div>
-              <div class="card-top">
-                <span class="project-type">02 • Case Study Presentation</span>
-                <!-- Replace YOUR_VIDEO_ID with your actual YouTube ID -->
-                <a href="https://youtu.be/WWrWqA6waG80" target="_blank" rel="noopener noreferrer" class="repo-link">
-                  Watch on YouTube ↗
-                </a>
-              </div>
-              <h3>Waze Application: Data Engineering Lifecycle</h3>
-              <p><strong>My Contribution:</strong> Explained the end-to-end data engineering lifecycle and core undercurrents powering real-time traffic routing and crowdsourced navigation in the Waze application.</p>
-
-              <!-- Mini Pipeline Strip -->
-              <div class="pipeline-flow">
-                <span class="pipe-node">GPS & User Events</span>
-                <span class="pipe-arrow">→</span>
-                <span class="pipe-node">Real-Time Ingestion</span>
-                <span class="pipe-arrow">→</span>
-                <span class="pipe-node">Routing & Undercurrents</span>
-              </div>
-
-              <div class="video-container">
-                <iframe 
-                  src="https://youtu.be/WWrWqA6waG80" 
-                  title="Waze Case Study Video"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                  allowfullscreen>
-                </iframe>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Section 2: Course Reflection -->
-      <section id="reflection">
-        <div class="section-header">
-          <h2>Course Reflection</h2>
-          <span>// TECH_STACK & GROWTH</span>
-        </div>
-
-        <div class="bento-grid">
-          <article class="card featured">
-            <div class="card-top">
-              <span class="project-type">03 • Academic Synthesis</span>
-              <span class="project-type">UTM Data Engineering</span>
-            </div>
-            <h3>Foundations & Data Engineering Ecosystem</h3>
-            <p>
-              Building on my foundational computer science education at UTM, I have developed core technical competencies in <strong>SQL</strong> for relational schema design and complex analytical querying, <strong>Python</strong> for data manipulation and automated ETL scripting, <strong>C++</strong> for low-level algorithm optimization and memory management, and <strong>Web Development (HTML/CSS)</strong> for data visualization and service delivery.
+          <div class="profile-text">
+            <h1>Hi, I'm <span class="highlight-italic">Nur Ain Safiyyah</span>!</h1>
+            <p class="role-line">Data Engineering Undergraduate • Universiti Teknologi Malaysia</p>
+            <p class="bio">
+              Pursuing a Bachelor of Computer Science (Data Engineering) with Honours at UTM. Passionate about turning raw data into actionable insights through ETL pipelines and database management.
             </p>
-            <div class="tech-tags">
-              <span class="tech-tag">SQL</span>
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">C++</span>
-              <span class="tech-tag">HTML / CSS</span>
-              <span class="tech-tag">Database Management</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Footer with GitHub & LinkedIn at the End of the Website -->
-      <footer id="contact" class="editorial-footer">
-        <div class="connect-box">
-          <span class="project-type">// LET'S_CONNECT</span>
-          <h3>Explore My Code & Network</h3>
-          <div class="social-pills">
-            <a href="https://github.com/nurainsafiyyah" target="_blank" rel="noopener noreferrer" class="cta-button">
-              GitHub ↗
-            </a>
-            <a href="https://www.linkedin.com/in/ain-safiyyah-558135445" target="_blank" rel="noopener noreferrer" class="cta-button secondary">
-              LinkedIn ↗
-            </a>
           </div>
         </div>
-        <p class="copyright">© 2026 Ain Safiyyah • SCST1133 Data Engineering Ecosystem</p>
-      </footer>
-    </main>
-  </div>
+      </div>
+
+      <!-- Side Highlight Tile 1: Quick Snapshot -->
+      <div class="bento-box info-tile warm-tint">
+        <span class="mini-label">// SNAPSHOT</span>
+        <ul class="fact-list">
+          <li><span>🏛️</span> <div><strong>University:</strong> UTM Johor</div></li>
+          <li><span>📊</span> <div><strong>Focus:</strong> ETL & Databases</div></li>
+          <li><span>✨</span> <div><strong>Course:</strong> SCST1133 (S04)</div></li>
+        </ul>
+      </div>
+
+      <!-- Side Highlight Tile 2: Interactive Tech Stack -->
+      <div class="bento-box info-tile">
+        <span class="mini-label">// CORE_TOOLKIT</span>
+        <div class="skill-cloud">
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">C++</span>
+          <span class="skill-pill">HTML / CSS</span>
+          <span class="skill-pill">Database Mgmt</span>
+          <span class="skill-pill">ETL Pipelines</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SELECTED WORK WITH INTERACTIVE FILTER TABS -->
+    <section id="work" class="section-block">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow">01 • PORTFOLIO ARTIFACTS</span>
+          <h2>Selected Work</h2>
+        </div>
+
+        <!-- Interactive Filter Buttons -->
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All Projects (2)</button>
+          <button class="filter-btn" data-filter="report">01 • Industry Talk</button>
+          <button class="filter-btn" data-filter="video">02 • Waze Case Study</button>
+        </div>
+      </div>
+
+      <div class="work-grid" id="workGrid">
+        <!-- Project 1: Industry Talk Group Report -->
+        <article class="work-card" data-category="report">
+          <div class="card-header">
+            <span class="card-tag">Project 01 • Group Report</span>
+            <a href="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" target="_blank" rel="noopener noreferrer" class="pill-link">
+              Full PDF ↗
+            </a>
+          </div>
+
+          <h3>Critical Thinking & HOTS in Industry</h3>
+          <p class="card-desc">
+            Collaborative group report analyzing insights from our SCST1133 Industry Talk session on creative thinking, problem-solving, and Higher-Order Thinking Skills (HOTS) in modern tech workplaces.
+          </p>
+
+          <div class="flow-strip">
+            <span>Industry Talk</span>
+            <i>→</i>
+            <span>HOTS Analysis</span>
+            <i>→</i>
+            <span>S04-G5 Report</span>
+          </div>
+
+          <div class="media-frame">
+            <iframe 
+              src="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" 
+              title="Industry Talk Group Report PDF">
+            </iframe>
+          </div>
+
+          <a href="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" target="_blank" rel="noopener noreferrer" class="action-btn">
+            Open Full PDF Report ↗
+          </a>
+        </article>
+
+        <!-- Project 2: Waze Case Study YouTube Video -->
+        <article class="work-card" data-category="video">
+          <div class="card-header">
+            <span class="card-tag">Project 02 • Case Study</span>
+            <a href="https://youtu.be/WWrWqA6waG80" target="_blank" rel="noopener noreferrer" class="pill-link">
+              YouTube ↗
+            </a>
+          </div>
+
+          <h3>Waze Application: Data Engineering Lifecycle</h3>
+          <p class="card-desc">
+            <strong>My Contribution:</strong> Explained the end-to-end data engineering lifecycle and core undercurrents powering real-time traffic routing and crowdsourced navigation in the Waze application.
+          </p>
+
+          <div class="flow-strip">
+            <span>GPS Events</span>
+            <i>→</i>
+            <span>Real-Time Ingestion</span>
+            <i>→</i>
+            <span>Routing Insights</span>
+          </div>
+
+          <!-- Fixed YouTube Embed URL (must use /embed/ instead of youtu.be) -->
+          <div class="video-frame">
+            <iframe 
+              src="https://www.youtube.com/embed/WWrWqA6waG80" 
+              title="Waze Case Study Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <a href="https://youtu.be/WWrWqA6waG80" target="_blank" rel="noopener noreferrer" class="action-btn">
+            Watch Video on YouTube ▶
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COURSE REFLECTION -->
+    <section id="reflection" class="section-block">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow">02 • LEARNING JOURNEY</span>
+          <h2>Course Reflection</h2>
+        </div>
+      </div>
+
+      <div class="reflection-card">
+        <div class="quote-mark">“</div>
+        <p>
+          Building on my foundational computer science education at UTM, I have developed core technical competencies in <strong>SQL</strong> for relational schema design and complex analytical querying, <strong>Python</strong> for data manipulation and automated ETL scripting, <strong>C++</strong> for low-level algorithm optimization and memory management, and <strong>Web Development (HTML/CSS)</strong> for data visualization and service delivery.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER: CONNECT LINKS AT THE END OF THE WEBSITE -->
+    <footer id="contact" class="footer-section">
+      <div class="connect-banner">
+        <span class="eyebrow">// LET'S_CONNECT</span>
+        <h2>Explore My Code & Network</h2>
+        <p>Feel free to check out my repositories or connect with me on LinkedIn!</p>
+        <div class="social-row">
+          <a href="https://github.com/nurainsafiyyah" target="_blank" rel="noopener noreferrer" class="social-btn primary">
+            GitHub Profile ↗
+          </a>
+          <a href="https://www.linkedin.com/in/ain-safiyyah-558135445" target="_blank" rel="noopener noreferrer" class="social-btn secondary">
+            LinkedIn Profile ↗
+          </a>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Ain Safiyyah • SCST1133 Data Engineering Ecosystem</p>
+    </footer>
+  </main>
 
   <!-- Floating Interactive Buttons -->
   <div class="floating-dock">
-    <button id="themeToggle" class="float-btn" title="Toggle Velvet Maroon Mode" aria-label="Toggle color theme">🌙</button>
-    <a href="#top" class="float-btn primary-float" title="Back to Top" aria-label="Back to top">↑</a>
+    <button id="themeToggle" class="float-btn" title="Switch Beige / Velvet Maroon Mode" aria-label="Toggle theme">🌙</button>
+    <a href="#top" class="float-btn accent" title="Back to Top" aria-label="Back to top">↑</a>
   </div>
 
+  <!-- Interactive Script for Project Filter Tabs & Theme Toggle -->
   <script>
+    // 1. Theme Toggle
     const toggleBtn = document.getElementById('themeToggle');
     toggleBtn.addEventListener('click', () => {
       document.body.classList.toggle('velvet-mode');
       toggleBtn.textContent = document.body.classList.contains('velvet-mode') ? '☀️' : '🌙';
+    });
+
+    // 2. Interactive Project Filter Tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+    const workGrid = document.getElementById('workGrid');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        workGrid.classList.toggle('single-view', filter !== 'all');
+
+        workCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
     });
   </script>
 </body>

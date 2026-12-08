@@ -1,69 +1,170 @@
+/* =========================================
+   1. COLOR PALETTE & VARIABLES
+   Easy to tweak in one place!
+========================================= */
+:root {
+  --bg-beige: #fbf8f4;          /* Warm ivory/beige page background */
+  --card-cream: #fffdfa;        /* Soft milky cream for cards */
+  --maroon-deep: #5e1924;       /* Signature deep maroon */
+  --maroon-mid: #802434;        /* Rich berry-maroon for buttons */
+  --rose-blush: #f3e4e6;        /* Soft dusty rose tint for pills & borders */
+  --rose-accent: #c98a95;       /* Muted rose gold/pink accent */
+  --text-dark: #2c1d20;         /* Warm espresso-charcoal body text */
+  --text-muted: #755c61;        /* Soft brownish-mauve secondary text */
+}
+
+/* =========================================
+   2. GLOBAL RESET & BASE STYLES
+========================================= */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
-  color: #1e293b;
-  background-color: #f8fafc;
+html {
+  scroll-behavior: smooth;        /* Smooth glide when clicking nav links */
 }
 
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.7;
+  color: var(--text-dark);
+  background-color: var(--bg-beige);
+  background-image: radial-gradient(#e8dcd8 0.75px, transparent 0.75px);
+  background-size: 24px 24px;     /* Subtle minimalist dot texture */
+}
+
+/* =========================================
+   3. HEADER & INTERACTIVE PILL NAVIGATION
+========================================= */
 header {
-  background-color: #0f172a;
-  color: #ffffff;
+  background: linear-gradient(135deg, #4a111a 0%, #6e1e2b 100%);
+  color: #fffaf7;
   text-align: center;
-  padding: 2.5rem 1rem;
+  padding: 3.5rem 1.25rem 3rem;
+  border-bottom: 4px solid var(--rose-accent);
 }
 
 header h1 {
-  font-size: 2rem;
-  margin-bottom: 0.3rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.35rem;
 }
 
 header p {
-  color: #94a3b8;
-  margin-bottom: 1.2rem;
+  color: #ead3d7;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  margin-bottom: 1.6rem;
 }
 
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Interactive Glass Pill Nav Buttons */
 nav a {
-  color: #e2e8f0;
+  color: #fffaf7;
   text-decoration: none;
-  margin: 0 0.75rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
   font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 nav a:hover {
-  color: #38bdf8;
+  background-color: #fffaf7;
+  color: var(--maroon-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(42, 8, 14, 0.25);
 }
 
+/* =========================================
+   4. MAIN CONTAINER & FLOATING CARDS
+========================================= */
 main {
-  max-width: 850px;
-  margin: 2rem auto;
+  max-width: 860px;
+  margin: 2.5rem auto;
   padding: 0 1.25rem;
 }
 
 section {
-  background: #ffffff;
-  padding: 2rem;
-  margin-bottom: 1.75rem;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  background: var(--card-cream);
+  padding: 2.25rem;
+  margin-bottom: 2rem;
+  border-radius: 18px;
+  border: 1px solid #efe4df;
+  box-shadow: 0 10px 30px rgba(94, 25, 36, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 35px rgba(94, 25, 36, 0.09);
 }
 
 h2 {
-  color: #0f172a;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.65rem;
+  color: var(--maroon-deep);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1.5px solid var(--rose-blush);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
+/* Delicate decorative sparkle accent before section titles */
+h2::before {
+  content: "✦";
+  color: var(--rose-accent);
+  font-size: 1.1rem;
+}
+
+/* =========================================
+   5. PROFILE PHOTO & BIO
+========================================= */
+.profile-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.profile-photo {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 4px solid var(--rose-blush);
+  outline: 2px solid var(--maroon-mid);
+  outline-offset: 3px;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.profile-photo:hover {
+  transform: scale(1.04) rotate(1.5deg);
+}
+
+/* =========================================
+   6. PROJECT CARDS & EMBEDS
+========================================= */
 .project-card {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #e2e8f0;
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px dashed #e3cfd3;
 }
 
 .project-card:first-of-type {
@@ -73,30 +174,32 @@ h2 {
 }
 
 .project-card h3 {
-  margin-bottom: 0.5rem;
-  color: #0369a1;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+  color: var(--maroon-mid);
 }
 
 .project-card p {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
-/* PDF Viewer Container */
 .embed-container iframe {
   width: 100%;
   height: 500px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1.5px solid #ead8dc;
+  border-radius: 12px;
   margin-top: 0.5rem;
+  background-color: #fff;
 }
 
-/* Responsive 16:9 YouTube Container */
 .video-container {
   position: relative;
   padding-bottom: 56.25%;
   height: 0;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 12px;
+  border: 1.5px solid #ead8dc;
   margin-top: 0.5rem;
 }
 
@@ -109,43 +212,118 @@ h2 {
   border: 0;
 }
 
+/* =========================================
+   7. INTERACTIVE SHIMMER PILL BUTTONS
+========================================= */
 .action-link {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 .btn {
-  display: inline-block;
-  background-color: #0284c7;
-  color: #ffffff;
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, var(--maroon-mid) 0%, var(--maroon-deep) 100%);
+  color: #fffaf7;
+  padding: 0.65rem 1.45rem;
+  border-radius: 999px;
   text-decoration: none;
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(128, 36, 52, 0.25);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Glossy light sweep effect across the button on hover */
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transition: left 0.55s ease;
 }
 
 .btn:hover {
-  background-color: #0369a1;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 22px rgba(94, 25, 36, 0.38);
+  background: linear-gradient(135deg, #962b3e 0%, var(--maroon-mid) 100%);
 }
 
+.btn:hover::after {
+  left: 130%;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* =========================================
+   8. FOOTER & SOCIAL PILL LINKS
+========================================= */
 footer {
   text-align: center;
-  padding: 2rem 1rem;
-  color: #64748b;
+  padding: 2.5rem 1rem 3rem;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .social-links {
-  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.social-links span {
+  display: none; /* Hides the plain bullet dot in favor of pill buttons */
 }
 
 .social-links a {
-  color: #0284c7;
+  display: inline-block;
+  color: var(--maroon-deep);
+  background-color: var(--rose-blush);
+  border: 1px solid #e4c7cd;
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
-  margin: 0 0.5rem;
+  font-size: 0.88rem;
+  transition: all 0.25s ease;
 }
 
 .social-links a:hover {
-  text-decoration: underline;
+  background-color: var(--maroon-deep);
+  color: #fffaf7;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(94, 25, 36, 0.2);
+}
+
+/* =========================================
+   9. MOBILE RESPONSIVENESS
+========================================= */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .profile-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  section {
+    padding: 1.5rem;
+  }
 }

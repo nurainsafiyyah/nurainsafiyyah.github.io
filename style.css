@@ -1,21 +1,32 @@
-/* =========================================
-   1. COLOR PALETTE & VARIABLES
-   Easy to tweak in one place!
-========================================= */
 :root {
-  --bg-beige: #fbf8f4;          /* Warm ivory/beige page background */
-  --card-cream: #fffdfa;        /* Soft milky cream for cards */
-  --maroon-deep: #5e1924;       /* Signature deep maroon */
-  --maroon-mid: #802434;        /* Rich berry-maroon for buttons */
-  --rose-blush: #f3e4e6;        /* Soft dusty rose tint for pills & borders */
-  --rose-accent: #c98a95;       /* Muted rose gold/pink accent */
-  --text-dark: #2c1d20;         /* Warm espresso-charcoal body text */
-  --text-muted: #755c61;        /* Soft brownish-mauve secondary text */
+  --bg-beige: #FAF6F2;
+  --surface-cream: #F3EAE2;
+  --surface-card: #FFFFFF;
+  --maroon: #6B1D2F;
+  --maroon-hover: #521322;
+  --dusty-rose: #B56576;
+  --rose-tint: #F6E6E9;
+  --text-main: #2B2124;
+  --text-muted: #6E5D62;
+  --border-soft: #E5D7CE;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
 }
 
-/* =========================================
-   2. GLOBAL RESET & BASE STYLES
-========================================= */
+/* Optional Velvet Maroon Mode via Floating Toggle */
+body.velvet-mode {
+  --bg-beige: #1F0D12;
+  --surface-cream: #2B1219;
+  --surface-card: #34161F;
+  --maroon: #F5D5DC;
+  --maroon-hover: #FFE8ED;
+  --dusty-rose: #E08E9F;
+  --rose-tint: #471E29;
+  --text-main: #FDF6F7;
+  --text-muted: #D2B8BE;
+  --border-soft: #4F232F;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -23,174 +34,262 @@
 }
 
 html {
-  scroll-behavior: smooth;        /* Smooth glide when clicking nav links */
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.7;
-  color: var(--text-dark);
   background-color: var(--bg-beige);
-  background-image: radial-gradient(#e8dcd8 0.75px, transparent 0.75px);
-  background-size: 24px 24px;     /* Subtle minimalist dot texture */
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* =========================================
-   3. HEADER & INTERACTIVE PILL NAVIGATION
-========================================= */
-header {
-  background: linear-gradient(135deg, #4a111a 0%, #6e1e2b 100%);
-  color: #fffaf7;
-  text-align: center;
-  padding: 3.5rem 1.25rem 3rem;
-  border-bottom: 4px solid var(--rose-accent);
+/* Split Editorial Layout */
+.layout-wrapper {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 3.5rem;
+  align-items: start;
 }
 
-header h1 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.5rem;
-  letter-spacing: 0.5px;
-  margin-bottom: 0.35rem;
-}
-
-header p {
-  color: #ead3d7;
-  font-size: 1rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  font-size: 0.82rem;
-  margin-bottom: 1.6rem;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-/* Interactive Glass Pill Nav Buttons */
-nav a {
-  color: #fffaf7;
-  text-decoration: none;
-  padding: 0.45rem 1.15rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-nav a:hover {
-  background-color: #fffaf7;
-  color: var(--maroon-deep);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(42, 8, 14, 0.25);
-}
-
-/* =========================================
-   4. MAIN CONTAINER & FLOATING CARDS
-========================================= */
-main {
-  max-width: 860px;
-  margin: 2.5rem auto;
-  padding: 0 1.25rem;
-}
-
-section {
-  background: var(--card-cream);
+/* Sticky Left Sidebar */
+.sidebar {
+  position: sticky;
+  top: 2.5rem;
+  background: var(--surface-cream);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
   padding: 2.25rem;
-  margin-bottom: 2rem;
-  border-radius: 18px;
-  border: 1px solid #efe4df;
-  box-shadow: 0 10px 30px rgba(94, 25, 36, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
-section:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 35px rgba(94, 25, 36, 0.09);
-}
-
-h2 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.65rem;
-  color: var(--maroon-deep);
-  padding-bottom: 0.6rem;
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--rose-tint);
+  color: var(--maroon);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
   margin-bottom: 1.25rem;
-  border-bottom: 1.5px solid var(--rose-blush);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 
-/* Delicate decorative sparkle accent before section titles */
-h2::before {
-  content: "✦";
-  color: var(--rose-accent);
-  font-size: 1.1rem;
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--dusty-rose);
+  border-radius: 50%;
+  animation: pulseDot 2s infinite;
 }
 
-/* =========================================
-   5. PROFILE PHOTO & BIO
-========================================= */
-.profile-container {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
 }
 
 .profile-photo {
-  width: 155px;
-  height: 155px;
+  display: block;
+  width: 115px;
+  height: 115px;
   border-radius: 50%;
   object-fit: cover;
   object-position: top;
-  border: 4px solid var(--rose-blush);
-  outline: 2px solid var(--maroon-mid);
+  border: 3px solid var(--surface-card);
+  outline: 2px solid var(--dusty-rose);
   outline-offset: 3px;
-  flex-shrink: 0;
+  margin-bottom: 1.25rem;
   transition: transform 0.35s ease;
 }
 
 .profile-photo:hover {
-  transform: scale(1.04) rotate(1.5deg);
+  transform: scale(1.05) rotate(-2deg);
 }
 
-/* =========================================
-   6. PROJECT CARDS & EMBEDS
-========================================= */
-.project-card {
-  margin-top: 1.75rem;
-  padding-top: 1.75rem;
-  border-top: 1px dashed #e3cfd3;
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  color: var(--maroon);
+  margin-bottom: 0.45rem;
 }
 
-.project-card:first-of-type {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: none;
+.subtitle {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--dusty-rose);
+  margin-bottom: 1.1rem;
 }
 
-.project-card h3 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.25rem;
-  margin-bottom: 0.6rem;
-  color: var(--maroon-mid);
+.bio {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
 }
 
-.project-card p {
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-top: 1px dashed var(--border-soft);
+  padding-top: 1.25rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--maroon);
+  transform: translateX(4px);
+}
+
+/* Right Content Bento Grid */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  color: var(--maroon);
+}
+
+.section-header span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--dusty-rose);
+}
+
+/* Bento Cards */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--dusty-rose);
+  box-shadow: 0 12px 28px rgba(107, 29, 47, 0.08);
+}
+
+.card.featured {
+  grid-column: span 2;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 0.85rem;
 }
 
+.project-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dusty-rose);
+}
+
+.repo-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--maroon);
+  background: var(--rose-tint);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.repo-link:hover {
+  background: #6B1D2F;
+  color: #FFF9F6;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  color: var(--text-main);
+  margin-bottom: 0.55rem;
+}
+
+.card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+}
+
+/* Mini Pipeline Architecture Strip */
+.pipeline-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-beige);
+  border: 1px dashed var(--border-soft);
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  margin-bottom: 1.15rem;
+}
+
+.pipe-node {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--maroon);
+  background: var(--rose-tint);
+  padding: 0.22rem 0.65rem;
+  border-radius: 8px;
+}
+
+.pipe-arrow {
+  color: var(--dusty-rose);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* Embedded PDF & Video */
 .embed-container iframe {
   width: 100%;
-  height: 500px;
-  border: 1.5px solid #ead8dc;
-  border-radius: 12px;
-  margin-top: 0.5rem;
-  background-color: #fff;
+  height: 460px;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: #fff;
 }
 
 .video-container {
@@ -198,9 +297,8 @@ h2::before {
   padding-bottom: 56.25%;
   height: 0;
   overflow: hidden;
-  border-radius: 12px;
-  border: 1.5px solid #ead8dc;
-  margin-top: 0.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
 }
 
 .video-container iframe {
@@ -212,118 +310,142 @@ h2::before {
   border: 0;
 }
 
-/* =========================================
-   7. INTERACTIVE SHIMMER PILL BUTTONS
-========================================= */
-.action-link {
-  margin-top: 1rem;
+/* Tech Tags */
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background: linear-gradient(135deg, var(--maroon-mid) 0%, var(--maroon-deep) 100%);
-  color: #fffaf7;
-  padding: 0.65rem 1.45rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(128, 36, 52, 0.25);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+.tech-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  background: var(--rose-tint);
+  color: var(--maroon);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  transition: transform 0.2s ease;
 }
 
-/* Glossy light sweep effect across the button on hover */
-.btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    transparent
-  );
-  transition: left 0.55s ease;
+.tech-tag:hover {
+  transform: translateY(-2px);
 }
 
-.btn:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 8px 22px rgba(94, 25, 36, 0.38);
-  background: linear-gradient(135deg, #962b3e 0%, var(--maroon-mid) 100%);
+/* Footer Connect Card at the End of the Website */
+.editorial-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 2rem;
 }
 
-.btn:hover::after {
-  left: 130%;
-}
-
-.btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
-/* =========================================
-   8. FOOTER & SOCIAL PILL LINKS
-========================================= */
-footer {
+.connect-box {
+  background: var(--surface-cream);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
   text-align: center;
-  padding: 2.5rem 1rem 3rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
 }
 
-.social-links {
+.connect-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--maroon);
+  margin: 0.4rem 0 1.25rem;
+}
+
+.social-pills {
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.85rem;
 }
 
-.social-links span {
-  display: none; /* Hides the plain bullet dot in favor of pill buttons */
-}
-
-.social-links a {
+.cta-button {
   display: inline-block;
-  color: var(--maroon-deep);
-  background-color: var(--rose-blush);
-  border: 1px solid #e4c7cd;
-  padding: 0.45rem 1.2rem;
-  border-radius: 999px;
+  text-align: center;
+  background: #6B1D2F;
+  color: #FFF9F6;
   text-decoration: none;
+  padding: 0.7rem 1.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
   font-weight: 600;
-  font-size: 0.88rem;
-  transition: all 0.25s ease;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.social-links a:hover {
-  background-color: var(--maroon-deep);
-  color: #fffaf7;
+.cta-button:hover {
+  background: #521322;
   transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(94, 25, 36, 0.2);
+  box-shadow: 0 6px 16px rgba(107, 29, 47, 0.22);
 }
 
-/* =========================================
-   9. MOBILE RESPONSIVENESS
-========================================= */
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 2rem;
+.cta-button.secondary {
+  background: var(--surface-card);
+  color: var(--maroon);
+  border: 1px solid var(--border-soft);
+}
+
+.cta-button.secondary:hover {
+  background: var(--dusty-rose);
+  color: #FFF9F6;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Floating Interactive Dock */
+.floating-dock {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 100;
+}
+
+.float-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-card);
+  color: var(--maroon);
+  font-size: 1.15rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(107, 29, 47, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.primary-float {
+  background: #6B1D2F;
+  color: #FFF9F6;
+  border-color: transparent;
+}
+
+.float-btn:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 12px 24px rgba(107, 29, 47, 0.28);
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 900px) {
+  .layout-wrapper {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.25rem;
+    gap: 2rem;
   }
 
-  .profile-container {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  section {
-    padding: 1.5rem;
+  .sidebar {
+    position: static;
   }
 }

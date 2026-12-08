@@ -10,149 +10,191 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <!-- Subtle Floating Background Sparkles -->
-  <div class="bg-sparkle s1">✦</div>
-  <div class="bg-sparkle s2">✿</div>
-  <div class="bg-sparkle s3">✦</div>
+  <!-- Cheerful Floating Background Accents -->
+  <div class="bg-accent a1">✦</div>
+  <div class="bg-accent a2">✿</div>
+  <div class="bg-accent a3">✦</div>
 
-  <!-- Top Floating Navigation Bar -->
-  <header class="top-nav-wrap">
-    <nav class="top-nav">
-      <a href="#top" class="brand-mark">Ain Safiyyah <span>✦</span></a>
-      <div class="nav-items">
+  <!-- Top Navigation Bar -->
+  <header class="topbar-wrap">
+    <nav class="topbar">
+      <a href="#top" class="brand">Ain Safiyyah <span class="rose-star">✦</span></a>
+      <div class="nav-links">
         <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#work">Selected Work</a>
         <a href="#reflection">Reflection</a>
-        <a href="#contact" class="nav-cta">Connect</a>
+        <a href="#contact" class="nav-connect">Connect With Me</a>
       </div>
     </nav>
   </header>
 
   <main class="container">
-    <!-- SECTION 1: ORGANIZED BENTO HERO -->
-    <section id="about" class="hero-bento">
-      <!-- Main Profile Tile -->
-      <div class="bento-box profile-main">
-        <div class="status-pill">
+    <!-- 1. ABOUT SECTION (Framed Portrait + Cheerful Intro) -->
+    <section id="about" class="card-section about-grid">
+      <div class="portrait-card">
+        <div class="portrait-ring">
+          <img src="image/profile.jpeg" alt="Nur Ain Safiyyah Portrait" class="portrait-img">
+        </div>
+        <span class="portrait-tag">UTM Data Eng '26 ✿</span>
+      </div>
+
+      <div class="about-body">
+        <div class="status-badge">
           <span class="pulse-dot"></span>
           <span>SCST1133 Data Engineering Ecosystem</span>
         </div>
+        <h1>Nur Ain <span class="italic-rose">Safiyyah</span></h1>
+        <p class="role-subtitle">Computer Science (Data Engineering) with Honours • UTM Johor Bahru</p>
+        <p class="about-copy">
+          Hello, I'm Ain! I am a Data Engineering undergraduate at Universiti Teknologi Malaysia (UTM), passionate about turning raw data into actionable insights through ETL pipelines, relational schema design, and database management.
+        </p>
+      </div>
+    </section>
 
-        <div class="profile-row">
-          <div class="avatar-box">
-            <img src="image/profile.jpeg" alt="Nur Ain Safiyyah Profile Photo" class="profile-photo">
-            <span class="sticker-badge">UTM '26 🎓</span>
+    <!-- 2. SKILLS & EDUCATION BENTO ROW -->
+    <section id="skills" class="two-col-section">
+      <!-- Skills Tiles -->
+      <div class="panel-box">
+        <div class="panel-head">
+          <span class="mono-tag">// SKILLS_&_TOOLS</span>
+          <h2>Skills & Technologies</h2>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-tile">
+            <span class="tile-code">SQL</span>
+            <strong>SQL</strong>
+            <small>Schema & Queries</small>
           </div>
-
-          <div class="profile-text">
-            <h1>Hi, I'm <span class="highlight-italic">Nur Ain Safiyyah</span>!</h1>
-            <p class="role-line">Data Engineering Undergraduate • Universiti Teknologi Malaysia</p>
-            <p class="bio">
-              Pursuing a Bachelor of Computer Science (Data Engineering) with Honours at UTM. Passionate about turning raw data into actionable insights through ETL pipelines and database management.
-            </p>
+          <div class="skill-tile">
+            <span class="tile-code">PY</span>
+            <strong>Python</strong>
+            <small>Data & ETL Scripts</small>
+          </div>
+          <div class="skill-tile">
+            <span class="tile-code">C++</span>
+            <strong>C++</strong>
+            <small>Algorithms & Logic</small>
+          </div>
+          <div class="skill-tile">
+            <span class="tile-code">&lt;/&gt;</span>
+            <strong>HTML / CSS</strong>
+            <small>Web & Dashboards</small>
+          </div>
+          <div class="skill-tile">
+            <span class="tile-code">DB</span>
+            <strong>Databases</strong>
+            <small>Data Management</small>
+          </div>
+          <div class="skill-tile soon-tile">
+            <span class="tile-code">✦</span>
+            <strong>Growing Stack</strong>
+            <small>More tools soon</small>
           </div>
         </div>
       </div>
 
-      <!-- Side Highlight Tile 1: Quick Snapshot -->
-      <div class="bento-box info-tile warm-tint">
-        <span class="mini-label">// SNAPSHOT</span>
-        <ul class="fact-list">
-          <li><span>🏛️</span> <div><strong>University:</strong> UTM Johor</div></li>
-          <li><span>📊</span> <div><strong>Focus:</strong> ETL & Databases</div></li>
-          <li><span>✨</span> <div><strong>Course:</strong> SCST1133 (S04)</div></li>
-        </ul>
-      </div>
-
-      <!-- Side Highlight Tile 2: Interactive Tech Stack -->
-      <div class="bento-box info-tile">
-        <span class="mini-label">// CORE_TOOLKIT</span>
-        <div class="skill-cloud">
-          <span class="skill-pill">SQL</span>
-          <span class="skill-pill">Python</span>
-          <span class="skill-pill">C++</span>
-          <span class="skill-pill">HTML / CSS</span>
-          <span class="skill-pill">Database Mgmt</span>
-          <span class="skill-pill">ETL Pipelines</span>
+      <!-- Education Card -->
+      <div class="panel-box">
+        <div class="panel-head">
+          <span class="mono-tag">// ACADEMIC_PATH</span>
+          <h2>Education</h2>
+        </div>
+        <div class="edu-list">
+          <div class="edu-item">
+            <span class="edu-pill active-pill">Current</span>
+            <div>
+              <h3>Universiti Teknologi Malaysia (UTM)</h3>
+              <p>Bachelor of Computer Science (Data Engineering) with Honours</p>
+            </div>
+          </div>
+          <div class="edu-item">
+            <span class="edu-pill">Course</span>
+            <div>
+              <h3>SCST1133 • Section 04</h3>
+              <p>Data Engineering Ecosystem, Industry Talks & Case Studies</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: SELECTED WORK WITH INTERACTIVE FILTER TABS -->
-    <section id="work" class="section-block">
-      <div class="section-top">
+    <!-- 3. SELECTED WORK (Filter Tabs + Interactive Cards & Enlarge Modal) -->
+    <section id="work" class="panel-box">
+      <div class="work-header">
         <div>
-          <span class="eyebrow">01 • PORTFOLIO ARTIFACTS</span>
+          <span class="mono-tag">// ACTIVITIES_&_PROJECTS</span>
           <h2>Selected Work</h2>
         </div>
 
-        <!-- Interactive Filter Buttons -->
-        <div class="filter-bar" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all">All Projects (2)</button>
-          <button class="filter-btn" data-filter="report">01 • Industry Talk</button>
-          <button class="filter-btn" data-filter="video">02 • Waze Case Study</button>
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all">All Work</button>
+          <button class="filter-btn" data-filter="talk">01 • Industry Talk</button>
+          <button class="filter-btn" data-filter="waze">02 • Waze Case Study</button>
         </div>
       </div>
 
-      <div class="work-grid" id="workGrid">
-        <!-- Project 1: Industry Talk Group Report -->
-        <article class="work-card" data-category="report">
-          <div class="card-header">
-            <span class="card-tag">Project 01 • Group Report</span>
-            <a href="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" target="_blank" rel="noopener noreferrer" class="pill-link">
-              Full PDF ↗
-            </a>
+      <p class="helper-note">Tip: Click <strong>Preview Larger</strong> on any card to inspect it in a clean popup view.</p>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project 1: Industry Talk PDF Report -->
+        <article class="project-card" data-category="talk">
+          <div class="card-top">
+            <span class="card-badge">Industry Talk • Group Report</span>
+            <button type="button" class="enlarge-btn" data-preview="pdf" data-src="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" data-title="Industry Talk Group Report — Critical Thinking & HOTS">
+              Tap to Enlarge ⤢
+            </button>
           </div>
 
-          <h3>Critical Thinking & HOTS in Industry</h3>
-          <p class="card-desc">
-            Collaborative group report analyzing insights from our SCST1133 Industry Talk session on creative thinking, problem-solving, and Higher-Order Thinking Skills (HOTS) in modern tech workplaces.
+          <h3>1. Industry Talk: Critical Thinking & HOTS</h3>
+          <p class="card-text">
+            <strong>Overview:</strong> Collaborative group report from our SCST1133 Industry Talk on creative thinking, problem-solving, and Higher-Order Thinking Skills (HOTS).
           </p>
 
-          <div class="flow-strip">
+          <div class="flow-tags">
             <span>Industry Talk</span>
             <i>→</i>
-            <span>HOTS Analysis</span>
+            <span>HOTS Insights</span>
             <i>→</i>
-            <span>S04-G5 Report</span>
+            <span>S04-G5 PDF</span>
           </div>
 
-          <div class="media-frame">
+          <div class="preview-box">
             <iframe 
               src="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" 
               title="Industry Talk Group Report PDF">
             </iframe>
           </div>
 
-          <a href="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" target="_blank" rel="noopener noreferrer" class="action-btn">
+          <a href="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" target="_blank" rel="noopener noreferrer" class="primary-btn">
             Open Full PDF Report ↗
           </a>
         </article>
 
         <!-- Project 2: Waze Case Study YouTube Video -->
-        <article class="work-card" data-category="video">
-          <div class="card-header">
-            <span class="card-tag">Project 02 • Case Study</span>
-            <a href="https://youtu.be/WWrWqA6waG80" target="_blank" rel="noopener noreferrer" class="pill-link">
-              YouTube ↗
-            </a>
+        <article class="project-card" data-category="waze">
+          <div class="card-top">
+            <span class="card-badge">Case Study • Video</span>
+            <button type="button" class="enlarge-btn" data-preview="video" data-src="https://www.youtube.com/embed/WWrWqA6waG80" data-title="Waze Application — Data Engineering Lifecycle">
+              Tap to Enlarge ⤢
+            </button>
           </div>
 
-          <h3>Waze Application: Data Engineering Lifecycle</h3>
-          <p class="card-desc">
-            <strong>My Contribution:</strong> Explained the end-to-end data engineering lifecycle and core undercurrents powering real-time traffic routing and crowdsourced navigation in the Waze application.
+          <h3>2. Waze Application Case Study</h3>
+          <p class="card-text">
+            <strong>Overview:</strong> Video presentation on the Waze application case study.<br>
+            <strong>My Contribution:</strong> Explained the data engineering lifecycle and core undercurrents involved in Waze.
           </p>
 
-          <div class="flow-strip">
-            <span>GPS Events</span>
+          <div class="flow-tags">
+            <span>GPS & User Data</span>
             <i>→</i>
-            <span>Real-Time Ingestion</span>
+            <span>ETL & Streaming</span>
             <i>→</i>
-            <span>Routing Insights</span>
+            <span>Live Routing</span>
           </div>
 
-          <!-- Fixed YouTube Embed URL (must use /embed/ instead of youtu.be) -->
-          <div class="video-frame">
+          <div class="video-box">
             <iframe 
               src="https://www.youtube.com/embed/WWrWqA6waG80" 
               title="Waze Case Study Video"
@@ -161,68 +203,70 @@
             </iframe>
           </div>
 
-          <a href="https://youtu.be/WWrWqA6waG80" target="_blank" rel="noopener noreferrer" class="action-btn">
+          <a href="https://youtu.be/WWrWqA6waG80" target="_blank" rel="noopener noreferrer" class="primary-btn">
             Watch Video on YouTube ▶
           </a>
         </article>
       </div>
     </section>
 
-    <!-- SECTION 3: COURSE REFLECTION -->
-    <section id="reflection" class="section-block">
-      <div class="section-top">
-        <div>
-          <span class="eyebrow">02 • LEARNING JOURNEY</span>
-          <h2>Course Reflection</h2>
-        </div>
-      </div>
-
-      <div class="reflection-card">
-        <div class="quote-mark">“</div>
-        <p>
-          Building on my foundational computer science education at UTM, I have developed core technical competencies in <strong>SQL</strong> for relational schema design and complex analytical querying, <strong>Python</strong> for data manipulation and automated ETL scripting, <strong>C++</strong> for low-level algorithm optimization and memory management, and <strong>Web Development (HTML/CSS)</strong> for data visualization and service delivery.
-        </p>
-      </div>
+    <!-- 4. COURSE REFLECTION -->
+    <section id="reflection" class="panel-box reflection-box">
+      <span class="mono-tag">// REFLECTION</span>
+      <h2>Course Reflection</h2>
+      <p class="reflection-text">
+        Building on my foundational computer science education at UTM, I have developed core technical competencies in <strong>SQL</strong> for relational schema design and complex analytical querying, <strong>Python</strong> for data manipulation and automated ETL scripting, <strong>C++</strong> for low-level algorithm optimization and memory management, and <strong>Web Development (HTML/CSS)</strong> for data visualization and service delivery.
+      </p>
     </section>
 
-    <!-- FOOTER: CONNECT LINKS AT THE END OF THE WEBSITE -->
-    <footer id="contact" class="footer-section">
-      <div class="connect-banner">
-        <span class="eyebrow">// LET'S_CONNECT</span>
-        <h2>Explore My Code & Network</h2>
-        <p>Feel free to check out my repositories or connect with me on LinkedIn!</p>
-        <div class="social-row">
-          <a href="https://github.com/nurainsafiyyah" target="_blank" rel="noopener noreferrer" class="social-btn primary">
-            GitHub Profile ↗
+    <!-- 5. CONNECT WITH ME AT THE END OF THE PAGE -->
+    <footer id="contact" class="footer-wrap">
+      <div class="connect-card">
+        <span class="mono-tag">// CONNECT_WITH_ME</span>
+        <h2>Let’s Connect!</h2>
+        <p>Check out my code repositories on GitHub or connect with me on LinkedIn.</p>
+        <div class="connect-actions">
+          <a href="https://github.com/nurainsafiyyah" target="_blank" rel="noopener noreferrer" class="primary-btn inline-btn">
+            GitHub ↗
           </a>
-          <a href="https://www.linkedin.com/in/ain-safiyyah-558135445" target="_blank" rel="noopener noreferrer" class="social-btn secondary">
-            LinkedIn Profile ↗
+          <a href="https://www.linkedin.com/in/ain-safiyyah-558135445" target="_blank" rel="noopener noreferrer" class="secondary-btn inline-btn">
+            LinkedIn ↗
           </a>
         </div>
       </div>
-      <p class="copyright">© 2026 Ain Safiyyah • SCST1133 Data Engineering Ecosystem</p>
+      <p class="copyright">© 2026 NUR AIN SAFIYYAH • SCST1133 DATA ENGINEERING ECOSYSTEM</p>
     </footer>
   </main>
 
-  <!-- Floating Interactive Buttons -->
-  <div class="floating-dock">
-    <button id="themeToggle" class="float-btn" title="Switch Beige / Velvet Maroon Mode" aria-label="Toggle theme">🌙</button>
-    <a href="#top" class="float-btn accent" title="Back to Top" aria-label="Back to top">↑</a>
+  <!-- Tap-to-Enlarge Lightbox Modal -->
+  <div class="modal-backdrop" id="previewModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Preview</h3>
+        <button type="button" class="close-modal" id="closeModal" aria-label="Close preview">CLOSE ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
   </div>
 
-  <!-- Interactive Script for Project Filter Tabs & Theme Toggle -->
+  <!-- Floating Interactive Buttons -->
+  <div class="floating-dock">
+    <button type="button" id="themeBtn" class="fab" title="Toggle Beige / Velvet Maroon Mode" aria-label="Toggle theme">🌙</button>
+    <a href="#top" class="fab fab-primary" title="Back to Top" aria-label="Back to top">↑</a>
+  </div>
+
   <script>
-    // 1. Theme Toggle
-    const toggleBtn = document.getElementById('themeToggle');
-    toggleBtn.addEventListener('click', () => {
+    // 1. Theme Toggle (Creamy Beige <-> Velvet Maroon)
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('velvet-mode');
-      toggleBtn.textContent = document.body.classList.contains('velvet-mode') ? '☀️' : '🌙';
+      themeBtn.textContent = document.body.classList.contains('velvet-mode') ? '☀️' : '🌙';
     });
 
-    // 2. Interactive Project Filter Tabs
+    // 2. Project Filter Tabs
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const workCards = document.querySelectorAll('.work-card');
-    const workGrid = document.getElementById('workGrid');
+    const projectCards = document.querySelectorAll('.project-card');
+    const projectsGrid = document.getElementById('projectsGrid');
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -230,16 +274,46 @@
         btn.classList.add('active');
 
         const filter = btn.dataset.filter;
-        workGrid.classList.toggle('single-view', filter !== 'all');
+        projectsGrid.classList.toggle('single-col', filter !== 'all');
 
-        workCards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+        projectCards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
         });
       });
+    });
+
+    // 3. Tap-to-Enlarge Modal
+    const modal = document.getElementById('previewModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.enlarge-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.preview;
+        const src = btn.dataset.src;
+        modalTitle.textContent = btn.dataset.title;
+
+        if (type === 'video') {
+          modalBody.innerHTML = `<div class="modal-video"><iframe src="${src}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>`;
+        } else {
+          modalBody.innerHTML = `<iframe src="${src}" class="modal-pdf"></iframe>`;
+        }
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function hideModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      modalBody.innerHTML = '';
+    }
+
+    closeModal.addEventListener('click', hideModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hideModal();
     });
   </script>
 </body>

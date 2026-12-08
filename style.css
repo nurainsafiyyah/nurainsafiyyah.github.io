@@ -193,7 +193,7 @@ body.velvet-mode .topbar {
   width: 165px;
   height: 185px;
   object-fit: cover;
-  object-position: top;
+  object-position: 50% 15%;
 }
 
 .portrait-tag {

@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-Portfolio</title>
+  <title>Nur Ain Safiyyah | E-Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <!-- Decorative Floating Sparkles -->
+  <div class="floating-deco deco-1">✦</div>
+  <div class="floating-deco deco-2">✿</div>
+  <div class="floating-deco deco-3">✦</div>
+
+  <header id="top">
+    <div class="header-badge">✦E-Portfolio</div>
     <h1>Nur Ain Safiyyah</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
+    <p class="subtitle">Turning raw data into actionable insights ✿ UTM Data Engineering</p>
     <nav>
       <a href="#about">About</a>
       <a href="#work">Selected Work</a>
@@ -22,79 +28,130 @@
   </header>
 
   <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
+    <!-- Cheerful Profile Section -->
+    <section id="about" class="card-pop">
+      <div class="section-header">
+        <span class="tag-pill">01 • Profile</span>
+        <h2>Professional Profile</h2>
+      </div>
+
       <div class="profile-container">
-        <img 
-          src="image/profile.jpg" 
-          alt="Nur Ain Safiyyah Profile Photo" 
-          class="profile-photo">
+        <div class="photo-wrapper">
+          <img 
+            src="image/profile.jpeg" 
+            alt="Nur Ain Safiyyah Profile Photo" 
+            class="profile-photo">
+          <span class="photo-sticker">UTM '26 🎓</span>
+        </div>
+
         <div class="profile-bio">
-          <p>Hello, my name is Nur Ain Safiyyah. I am a Data Engineering undergraduate pursuing a Bachelor of Computer Science (Data Engineering) with Honours at Universiti Teknologi Malaysia (UTM). Passionate about turning raw data into actionable insights, I specialize in data pipeline development, ETL processes, and database management.</p>
+          <p>Hello, my name is <strong>Nur Ain Safiyyah</strong>. I am a Data Engineering undergraduate pursuing a <em>Bachelor of Computer Science (Data Engineering) with Honours</em> at <strong>Universiti Teknologi Malaysia (UTM)</strong>. Passionate about turning raw data into actionable insights, I specialize in data pipeline development, ETL processes, and database management.</p>
+          
+          <div class="skills-row">
+            <span class="skill-chip">SQL</span>
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">C++</span>
+            <span class="skill-chip">HTML/CSS</span>
+            <span class="skill-chip">ETL Pipelines</span>
+            <span class="skill-chip">Database Management</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="work">
-      <h2>Selected Work</h2>
+    <!-- 2-Column Selected Work Section -->
+    <section id="work" class="card-pop">
+      <div class="section-header">
+        <span class="tag-pill">02 • Portfolio</span>
+        <h2>Selected Work</h2>
+      </div>
 
-      <!-- Project 1: Industry Talk & Group PDF Report -->
-      <article class="project-card">
-        <h3>1. Industry Talk: Group Report</h3>
-        <p><strong>Overview:</strong> Industry Talk about Critical Thinking and HOTS.</p>
-        
-        <!-- Embedded PDF from your github.io link -->
-        <div class="embed-container">
-          <iframe 
-            src="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" 
-            title="Industry Talk Group Report PDF">
-          </iframe>
-        </div>
-        
-        <p class="action-link">
-          <a href="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" target="_blank" rel="noopener noreferrer" class="btn">
-            Open Full PDF Report ↗
-          </a>
-        </p>
-      </article>
+      <div class="projects-grid">
+        <!-- Project 1: Industry Talk & Group PDF Report -->
+        <article class="project-card">
+          <div class="project-badge">Project 01 • Group Report</div>
+          <h3>1. Industry Talk: Group Report</h3>
+          <p><strong>Overview:</strong> Industry Talk about Critical Thinking and HOTS.</p>
+          
+          <div class="embed-container">
+            <iframe 
+              src="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" 
+              title="Industry Talk Group Report PDF">
+            </iframe>
+          </div>
+          
+          <div class="action-link">
+            <a href="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" target="_blank" rel="noopener noreferrer" class="btn">
+              <span>Open Full PDF Report</span>
+              <span class="btn-icon">↗</span>
+            </a>
+          </div>
+        </article>
 
-      <!-- Project 2: Case Study YouTube Video -->
-      <article class="project-card">
-        <h3>2. Data Engineering Case Study</h3>
-        <p><strong>Overview:</strong> Video presentation about Waze application case study</p>
-        <p><strong>My Contribution:</strong> Explain about the data engineering lifecycle and undercurrents that involved in Waze application.</p>
+        <!-- Project 2: Waze Case Study YouTube Video -->
+        <article class="project-card">
+          <div class="project-badge">Project 02 • Case Study</div>
+          <h3>2. Data Engineering Case Study</h3>
+          <p><strong>Overview:</strong> Video presentation about Waze application case study.</p>
+          <p><strong>My Contribution:</strong> Explain about the data engineering lifecycle and undercurrents that are involved in the Waze application.</p>
 
-        <!-- Responsive YouTube Embed (Use /embed/VIDEO_ID) -->
-        <div class="video-container">
-          <iframe 
-            src="https://youtu.be/WWrWqA6waG8" 
-            title="Waze Case Study Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-          </iframe>
-        </div>
+          <!-- Replace YOUR_VIDEO_ID once your video is on YouTube -->
+          <div class="video-container">
+            <iframe 
+              src="https://youtu.be/WWrWqA6waG809:44 PM" 
+              title="Waze Case Study Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
 
-        <p class="action-link">
-          <a href="https://youtu.be/WWrWqA6waG8" target="_blank" rel="noopener noreferrer" class="btn">
-            Watch on YouTube ↗
-          </a>
-        </p>
-      </article>
+          <div class="action-link">
+            <a href="https://youtu.be/WWrWqA6waG809:44 PM" target="_blank" rel="noopener noreferrer" class="btn">
+              <span>Watch on YouTube</span>
+              <span class="btn-icon">▶</span>
+            </a>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Building on my foundational computer science education at UTM, I have developed core technical competencies in SQL for relational schema design and complex analytical querying, Python for data manipulation and automated ETL scripting, C++ for low-level algorithm optimization and memory management, and Web Development (HTML/CSS/JS, REST APIs) for data visualization and service delivery. To bridge these core skills with enterprise-grade data engineering, I am currently upgrading my stack by shifting from single-node Python processing to distributed computing with PySpark, expanding relational SQL into dimensional data warehousing (Star Schemas, dbt), and leveraging my web development background to build automated, cloud-hosted pipelines using Apache Airflow, Docker, and AWS.</p>
+    <!-- Course Reflection Section -->
+    <section id="reflection" class="card-pop">
+      <div class="section-header">
+        <span class="tag-pill">03 • Growth</span>
+        <h2>Course Reflection</h2>
+      </div>
+      <div class="reflection-box">
+        <p>Building on my foundational computer science in Data Engineering at UTM, I have developed core technical competencies in <strong>SQL</strong> for relational schema design and complex analytical querying, <strong>Python</strong> for data manipulation and automated ETL scripting, <strong>C++</strong> for low-level algorithm optimization and memory management, and <strong>Web Development (HTML/CSS)</strong> for data visualization and service delivery.</p>
+      </div>
     </section>
   </main>
 
   <footer id="contact">
+    <p class="footer-note">Thanks for visiting my E-Portfolio ✿</p>
     <div class="social-links">
-      <a href="https://github.com/nurainsafiyyah" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <span>•</span>
-      <a href="www.linkedin.com/in/ain-safiyyah-558135445" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/nurainsafiyyah" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="www.linkedin.com/in/ain-safiyyah-558135445" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
-    <p>© 2026 Ain Safiyyah</p>
+    <p class="copyright">© 2026 Ain Safiyyah</p>
   </footer>
+
+  <!-- Floating Interactive Action Dock -->
+  <div class="floating-dock">
+    <button id="themeToggle" class="float-btn" title="Switch Beige / Velvet Maroon Mode" aria-label="Toggle color theme">
+      🌙
+    </button>
+    <a href="#top" class="float-btn primary-float" title="Back to Top" aria-label="Back to top">
+      ↑
+    </a>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('velvet-mode');
+      toggleBtn.textContent = document.body.classList.contains('velvet-mode') ? '☀️' : '🌙';
+    });
+  </script>
 </body>
 </html>

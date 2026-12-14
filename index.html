@@ -168,4 +168,162 @@
             <span>S04-G5 PDF</span>
           </div>
 
-          <div class
+          <div class="preview-box">
+            <iframe 
+              src="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" 
+              title="Industry Talk Group Report PDF">
+            </iframe>
+          </div>
+
+          <a href="https://nurainsafiyyah.github.io/Assignment1_S04-G5/S04-G5.pdf" target="_blank" rel="noopener noreferrer" class="primary-btn">
+            Open Full PDF Report ↗
+          </a>
+        </article>
+
+        <!-- Project 2: Waze Case Study YouTube Video -->
+        <article class="project-card" data-category="waze">
+          <div class="card-top">
+            <span class="card-badge">Case Study • Video</span>
+            <button type="button" class="enlarge-btn" data-preview="video" data-src="https://www.youtube.com/embed/WWrWqA6waG80" data-title="Waze Application — Data Engineering Lifecycle">
+              Tap to Enlarge ⤢
+            </button>
+          </div>
+
+          <h3>2. Waze Application Case Study</h3>
+          <p class="card-text">
+            <strong>Overview:</strong> Video presentation on the Waze application case study.<br>
+            <strong>My Contribution:</strong> Explained the data engineering lifecycle and core undercurrents involved in Waze.
+          </p>
+
+          <div class="flow-tags">
+            <span>GPS & User Data</span>
+            <i>→</i>
+            <span>ETL & Streaming</span>
+            <i>→</i>
+            <span>Live Routing</span>
+          </div>
+
+          <div class="video-box">
+            <iframe 
+              src="https://www.youtube.com/embed/WWrWqA6waG80" 
+              title="Waze Case Study Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <a href="https://youtu.be/WWrWqA6waG80" target="_blank" rel="noopener noreferrer" class="primary-btn">
+            Watch Video on YouTube ▶
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. COURSE REFLECTION -->
+    <section id="reflection" class="panel-box reflection-box">
+      <span class="mono-tag">// REFLECTION</span>
+      <h2>Course Reflection</h2>
+      <p class="reflection-text">
+        Building on my foundational computer science education at UTM, I have developed core technical competencies in <strong>SQL</strong> for relational schema design and complex analytical querying, <strong>Python</strong> for data manipulation and automated ETL scripting, <strong>C++</strong> for low-level algorithm optimization and memory management, and <strong>Web Development (HTML/CSS)</strong> for data visualization and service delivery.
+      </p>
+    </section>
+
+    <!-- 5. CONNECT WITH ME AT THE END OF THE PAGE -->
+    <footer id="contact" class="footer-wrap">
+      <div class="connect-card">
+        <span class="mono-tag">// CONNECT_WITH_ME</span>
+        <h2>Let’s Connect!</h2>
+        <p>Check out my code repositories on GitHub or connect with me on LinkedIn.</p>
+        <div class="connect-actions">
+          <a href="https://github.com/nurainsafiyyah" target="_blank" rel="noopener noreferrer" class="primary-btn inline-btn">
+            GitHub ↗
+          </a>
+          <a href="https://www.linkedin.com/in/ain-safiyyah-558135445" target="_blank" rel="noopener noreferrer" class="secondary-btn inline-btn">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+      <p class="copyright">© 2026 NUR AIN SAFIYYAH • SCST1133 DATA ENGINEERING ECOSYSTEM</p>
+    </footer>
+  </main>
+
+  <!-- Tap-to-Enlarge Lightbox Modal -->
+  <div class="modal-backdrop" id="previewModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Preview</h3>
+        <button type="button" class="close-modal" id="closeModal" aria-label="Close preview">CLOSE ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating Interactive Buttons -->
+  <div class="floating-dock">
+    <button type="button" id="themeBtn" class="fab" title="Toggle Beige / Velvet Maroon Mode" aria-label="Toggle theme">🌙</button>
+    <a href="#top" class="fab fab-primary" title="Back to Top" aria-label="Back to top">↑</a>
+  </div>
+
+  <script>
+    // 1. Theme Toggle (Creamy Beige <-> Velvet Maroon)
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('velvet-mode');
+      themeBtn.textContent = document.body.classList.contains('velvet-mode') ? '☀️' : '🌙';
+    });
+
+    // 2. Project Filter Tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    const projectsGrid = document.getElementById('projectsGrid');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        projectsGrid.classList.toggle('single-col', filter !== 'all');
+
+        projectCards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // 3. Tap-to-Enlarge Modal
+    const modal = document.getElementById('previewModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.enlarge-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.preview;
+        const src = btn.dataset.src;
+        modalTitle.textContent = btn.dataset.title;
+
+        if (type === 'video') {
+          modalBody.innerHTML = `<div class="modal-video"><iframe src="${src}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>`;
+        } else {
+          modalBody.innerHTML = `<iframe src="${src}" class="modal-pdf"></iframe>`;
+        }
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function hideModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      modalBody.innerHTML = '';
+    }
+
+    closeModal.addEventListener('click', hideModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hideModal();
+    });
+  </script>
+</body>
+</html>
